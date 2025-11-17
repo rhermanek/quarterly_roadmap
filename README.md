@@ -63,16 +63,16 @@ The application will open automatically in your default browser at `http://local
 Your data file must contain these columns:
 
 - **ID**: Unique task identifier (string)
-- **Name**: Task name (string)
-- **Start**: Start date (YYYY-MM-DD or common date formats)
-- **End**: End date (YYYY-MM-DD or common date formats)
+- **Name**: Task name (string) - **Note**: Rows with empty or missing names will be automatically excluded
+- **Start**: Start date (YYYY-MM-DD or DD.MM.YYYY or common date formats)
+- **End**: End date (YYYY-MM-DD or DD.MM.YYYY or common date formats)
 
 ### Optional Columns
 
 - **Cost**: Estimated cost (number)
-- **PersonDays**: Effort estimate in person-days (number)
+- **PD**: Effort estimate in person-days (number)
 - **Description**: Detailed task description (text)
-- **AcceptanceCriteria**: Success criteria (text)
+- **Acceptance Criteria**: Success criteria (text)
 
 ### Example Files
 
@@ -154,7 +154,7 @@ roadmap/
 ### CSV Format
 
 ```csv
-ID,Name,Start,End,Cost,PersonDays,Description,AcceptanceCriteria
+ID,Name,Start,End,Cost,PD,Description,Acceptance Criteria
 PROJ-001,Project Planning,2024-01-01,2024-01-15,5000,10,Define scope,Charter approved
 ```
 
@@ -165,14 +165,16 @@ PROJ-001,Project Planning,2024-01-01,2024-01-15,5000,10,Define scope,Charter app
 title: My Project Roadmap
 ---
 
-| ID | Name | Start | End | Cost | PersonDays | Description | AcceptanceCriteria |
+| ID | Name | Start | End | Cost | PD | Description | Acceptance Criteria |
 |----|------|-------|-----|------|------------|-------------|-------------------|
 | PROJ-001 | Project Planning | 2024-01-01 | 2024-01-15 | 5000 | 10 | Define scope | Charter approved |
 ```
 
 ### Excel Format
 
-Create an Excel file with columns as the first row and data in subsequent rows.
+Create an Excel file with columns as the first row and data in subsequent rows. If using multiple sheets, name the sheet containing roadmap data as "Roadmap_items".
+
+**Note**: Rows with empty or missing task names will be automatically filtered out during import. This is useful when IDs are auto-populated but names need to be manually entered - only complete rows with names will be imported.
 
 ## ⚠️ Common Issues
 
@@ -182,7 +184,7 @@ Create an Excel file with columns as the first row and data in subsequent rows.
 
 ### Date Parsing Errors
 
-**Solution**: Use ISO 8601 format (YYYY-MM-DD) or common formats like MM/DD/YYYY
+**Solution**: Use ISO 8601 format (YYYY-MM-DD), Swiss German format (DD.MM.YYYY), or other common formats like MM/DD/YYYY
 
 ### "Start date is after End date" Error
 

@@ -20,12 +20,26 @@ class ExcelParser(FileParser):
             ValueError: If file cannot be read or is empty
         """
         try:
-            df = pd.read_excel(file_path, engine="openpyxl")
+            # Try to read the Excel file to get available sheets
+            excel_file = pd.ExcelFile(file_path, engine="openpyxl")
+            
+            # Check if "Roadmap_items" sheet exists
+            if "Roadmap_items" in excel_file.sheet_names:
+                df = pd.read_excel(excel_file, sheet_name="Roadmap_items")
+            else:
+                # Default behavior: read first sheet
+                df = pd.read_excel(excel_file)
         except Exception as e:
             raise ValueError(f"Failed to read Excel file: {str(e)}")
 
         if df.empty:
             raise ValueError("Excel file contains no data")
+
+        # Filter out rows with empty names (auto-populated IDs without manual names)
+        df = self._filter_rows_with_name(df)
+        
+        if df.empty:
+            raise ValueError("Excel file contains no valid rows with names")
 
         self.validate(df)
         df = self._ensure_optional_columns(df)

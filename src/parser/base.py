@@ -9,7 +9,7 @@ class FileParser(ABC):
     """Base class for all file parsers."""
 
     REQUIRED_COLUMNS = ["ID", "Name", "Start", "End"]
-    OPTIONAL_COLUMNS = ["Cost", "PersonDays", "Description", "AcceptanceCriteria"]
+    OPTIONAL_COLUMNS = ["Cost", "PD", "Description", "Acceptance Criteria"]
 
     @abstractmethod
     def parse(self, file_path: str) -> pd.DataFrame:
@@ -53,4 +53,25 @@ class FileParser(ABC):
         for col in self.OPTIONAL_COLUMNS:
             if col not in df.columns:
                 df[col] = pd.NA
+        return df
+
+    def _filter_rows_with_name(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Filter out rows where Name column is empty or null.
+
+        This handles the use case where IDs are auto-populated but Names
+        are manually entered. Only rows with names are considered valid.
+
+        Args:
+            df: DataFrame to filter
+
+        Returns:
+            DataFrame containing only rows with non-empty Name values
+        """
+        if "Name" not in df.columns:
+            return df
+        
+        # Filter out rows where Name is null, empty string, or just whitespace
+        df = df[df["Name"].notna()]
+        df = df[df["Name"].astype(str).str.strip() != ""]
+        
         return df

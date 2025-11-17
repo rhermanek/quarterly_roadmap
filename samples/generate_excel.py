@@ -31,11 +31,11 @@ data = {
     ],
     "Start": [
         "2024-01-01",
-        "2024-01-08",
+        "08.01.2024",  # Swiss format
         "2024-02-01",
-        "2024-03-01",
+        "01.03.2024",  # Swiss format
         "2024-03-22",
-        "2024-04-12",
+        "12.04.2024",  # Swiss format
         "2024-05-01",
         "2024-05-16",
         "2024-05-24",
@@ -43,18 +43,18 @@ data = {
     ],
     "End": [
         "2024-01-15",
-        "2024-01-31",
+        "31.01.2024",  # Swiss format
         "2024-02-28",
-        "2024-03-21",
+        "21.03.2024",  # Swiss format
         "2024-04-11",
-        "2024-04-30",
+        "30.04.2024",  # Swiss format
         "2024-05-15",
         "2024-05-23",
         "2024-05-24",
         "2024-06-30",
     ],
     "Cost": [5000, 8000, 12000, 15000, 15000, 10000, 5000, 3000, 2000, 8000],
-    "PersonDays": [10, 15, 20, 30, 30, 20, 10, 5, 2, 15],
+    "PD": [10, 15, 20, 30, 30, 20, 10, 5, 2, 15],
     "Description": [
         "Define project scope and objectives",
         "Collect and document all requirements",
@@ -67,7 +67,7 @@ data = {
         "Deploy to production",
         "Monitor and support production system",
     ],
-    "AcceptanceCriteria": [
+    "Acceptance Criteria": [
         "Project charter approved by stakeholders",
         "Requirements document signed off",
         "Design review completed and approved",
@@ -84,8 +84,9 @@ data = {
 # Create DataFrame
 df = pd.DataFrame(data)
 
-# Save to Excel
+# Save to Excel with sheet name "Roadmap_items"
 output_path = Path(__file__).parent / "sample.xlsx"
-df.to_excel(output_path, index=False, engine="openpyxl")
+with pd.ExcelWriter(output_path, engine="openpyxl") as writer:
+    df.to_excel(writer, sheet_name="Roadmap_items", index=False)
 
 print(f"✅ Sample Excel file created: {output_path}")

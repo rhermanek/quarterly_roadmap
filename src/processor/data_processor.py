@@ -8,7 +8,7 @@ class DataProcessor:
     """Process and validate task data from parsed files."""
 
     REQUIRED_COLUMNS = ["ID", "Name", "Start", "End"]
-    NUMERIC_COLUMNS = ["Cost", "PersonDays"]
+    NUMERIC_COLUMNS = ["Cost", "PD"]
 
     def process(self, df: pd.DataFrame) -> pd.DataFrame:
         """Process raw parsed data into visualization-ready format.
@@ -91,7 +91,7 @@ class DataProcessor:
         df["Name"] = df["Name"].astype(str)
 
         # Convert description fields to string (handle NaN)
-        for col in ["Description", "AcceptanceCriteria"]:
+        for col in ["Description", "Acceptance Criteria"]:
             if col in df.columns:
                 df[col] = df[col].fillna("").astype(str)
 
@@ -111,7 +111,9 @@ class DataProcessor:
         """
         for col in ["Start", "End"]:
             try:
-                df[col] = pd.to_datetime(df[col])
+                # Use format='mixed' with dayfirst=True to handle mixed date formats
+                # This supports ISO 8601 (YYYY-MM-DD) and Swiss German format (DD.MM.YYYY)
+                df[col] = pd.to_datetime(df[col], format='mixed', dayfirst=True)
             except Exception as e:
                 raise ValueError(f"Failed to parse dates in column '{col}': {str(e)}")
 

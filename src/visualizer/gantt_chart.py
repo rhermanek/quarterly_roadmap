@@ -89,13 +89,17 @@ class GanttVisualizer:
         Returns:
             Updated figure
         """
+        # Calculate height with a minimum of 400px for readability
+        calculated_height = len(df) * 80
+        chart_height = max(400, calculated_height)  # Minimum 400px height
+        
         fig.update_layout(
             xaxis_title="Timeline",
             yaxis_title="Tasks",
             font=dict(size=18, family="Arial, sans-serif", color="#000000"),  # Black text for readability
             title_font=dict(size=24, family="Arial, sans-serif", color="#1f77b4"),  # Bold title at 24px
             hovermode="closest",
-            height=len(df) * 80,  # 80px per task for prominence (no minimum/maximum)
+            height=chart_height,  # 80px per task with minimum 400px
             plot_bgcolor="white",
             paper_bgcolor="white",
             margin=dict(l=150, r=50, t=80, b=80),  # Better margins for larger content

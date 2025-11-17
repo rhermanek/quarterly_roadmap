@@ -44,7 +44,42 @@ def test_ensure_optional_columns():
     df = parser._ensure_optional_columns(df)
 
     assert "Cost" in df.columns
-    assert "PersonDays" in df.columns
+    assert "PD" in df.columns
     assert "Description" in df.columns
-    assert "AcceptanceCriteria" in df.columns
+    assert "Acceptance Criteria" in df.columns
     assert pd.isna(df["Cost"].iloc[0])
+
+
+def test_filter_rows_with_name():
+    """Test that rows without names are filtered out."""
+    parser = MockParser()
+    df = pd.DataFrame({
+        "ID": ["1", "2", "3", "4"],
+        "Name": ["Task A", "", "Task C", None],
+        "Start": ["2024-01-01", "2024-01-05", "2024-01-10", "2024-01-15"],
+        "End": ["2024-01-10", "2024-01-15", "2024-01-20", "2024-01-25"],
+    })
+
+    df = parser._filter_rows_with_name(df)
+
+    assert len(df) == 2
+    assert "Task A" in df["Name"].values
+    assert "Task C" in df["Name"].values
+
+
+def test_filter_rows_with_whitespace_names():
+    """Test that rows with only whitespace names are filtered out."""
+    parser = MockParser()
+    df = pd.DataFrame({
+        "ID": ["1", "2", "3"],
+        "Name": ["Task A", "   ", "Task C"],
+        "Start": ["2024-01-01", "2024-01-05", "2024-01-10"],
+        "End": ["2024-01-10", "2024-01-15", "2024-01-20"],
+    })
+
+    df = parser._filter_rows_with_name(df)
+
+    assert len(df) == 2
+    assert "Task A" in df["Name"].values
+    assert "Task C" in df["Name"].values
+    assert "   " not in df["Name"].values

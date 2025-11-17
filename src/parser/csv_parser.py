@@ -27,6 +27,12 @@ class CSVParser(FileParser):
         if df.empty:
             raise ValueError("CSV file contains no data")
 
+        # Filter out rows with empty names (auto-populated IDs without manual names)
+        df = self._filter_rows_with_name(df)
+        
+        if df.empty:
+            raise ValueError("CSV file contains no valid rows with names")
+
         self.validate(df)
         df = self._ensure_optional_columns(df)
         return df
